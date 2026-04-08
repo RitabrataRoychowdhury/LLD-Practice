@@ -1,0 +1,302 @@
+<mxfile host="app.diagrams.net" modified="2026-04-08T00:00:00.000Z" agent="Kiro" version="21.0.0" type="device">
+  <diagram id="parking-lot-uml" name="Parking Lot System - UML Class Diagram">
+    <mxGraphModel dx="2200" dy="1600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1600" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- ==================== PACKAGE LABELS ==================== -->
+        <mxCell id="pkg_vehicle" value="parking.vehicle" style="shape=folder;fontStyle=1;tabWidth=110;tabHeight=20;tabPosition=left;fontSize=13;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="20" y="20" width="920" height="520" as="geometry"/>
+        </mxCell>
+        <mxCell id="pkg_spot" value="parking.spot" style="shape=folder;fontStyle=1;tabWidth=90;tabHeight=20;tabPosition=left;fontSize=13;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="980" y="20" width="920" height="520" as="geometry"/>
+        </mxCell>
+        <mxCell id="pkg_fare" value="parking.fare" style="shape=folder;fontStyle=1;tabWidth=90;tabHeight=20;tabPosition=left;fontSize=13;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="20" y="580" width="560" height="400" as="geometry"/>
+        </mxCell>
+        <mxCell id="pkg_ticket" value="parking.ticket" style="shape=folder;fontStyle=1;tabWidth=100;tabHeight=20;tabPosition=left;fontSize=13;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="620" y="580" width="480" height="400" as="geometry"/>
+        </mxCell>
+        <mxCell id="pkg_manager" value="parking.manager" style="shape=folder;fontStyle=1;tabWidth=120;tabHeight=20;tabPosition=left;fontSize=13;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="1140" y="580" width="480" height="400" as="geometry"/>
+        </mxCell>
+
+        <!-- ==================== VEHICLE INTERFACE ==================== -->
+
+        <mxCell id="vehicle_iface" value="&lt;&lt;interface&gt;&gt;&#xa;Vehicle" style="swimlane;fontStyle=1;align=center;startSize=40;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="200" y="70" width="280" height="140" as="geometry"/>
+        </mxCell>
+        <mxCell id="vehicle_iface_attrs" value="" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;" vertex="1" parent="vehicle_iface">
+          <mxGeometry y="40" width="280" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="vehicle_iface_ops" value="+ getLicensePlate(): String&#xa;+ getSize(): VehicleSize&#xa;+ clone(newLicensePlate: String): Vehicle" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;" vertex="1" parent="vehicle_iface">
+          <mxGeometry y="60" width="280" height="80" as="geometry"/>
+        </mxCell>
+
+        <!-- ==================== VEHICLE SIZE ENUM ==================== -->
+        <mxCell id="vehicle_size" value="&lt;&lt;enum&gt;&gt;&#xa;VehicleSize" style="swimlane;fontStyle=1;align=center;startSize=40;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="560" y="70" width="240" height="180" as="geometry"/>
+        </mxCell>
+        <mxCell id="vehicle_size_vals" value="SMALL(1)&#xa;MEDIUM(2)&#xa;LARGE(3)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;" vertex="1" parent="vehicle_size">
+          <mxGeometry y="40" width="240" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="vehicle_size_ops" value="- level: int&#xa;+ getLevel(): int&#xa;+ fitsIn(spotSize: VehicleSize): boolean" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;" vertex="1" parent="vehicle_size">
+          <mxGeometry y="100" width="240" height="80" as="geometry"/>
+        </mxCell>
+
+        <!-- ==================== BIKE ==================== -->
+        <mxCell id="bike" value="Bike" style="swimlane;fontStyle=1;align=center;startSize=26;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="40" y="300" width="260" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="bike_attrs" value="- licensePlate: String" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;" vertex="1" parent="bike">
+          <mxGeometry y="26" width="260" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="bike_ops" value="+ getLicensePlate(): String&#xa;+ getSize(): VehicleSize&#xa;+ clone(newLicensePlate: String): Vehicle" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;" vertex="1" parent="bike">
+          <mxGeometry y="50" width="260" height="70" as="geometry"/>
+        </mxCell>
+
+        <!-- ==================== CAR ==================== -->
+        <mxCell id="car" value="Car" style="swimlane;fontStyle=1;align=center;startSize=26;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="320" y="300" width="260" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="car_attrs" value="- licensePlate: String" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;" vertex="1" parent="car">
+          <mxGeometry y="26" width="260" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="car_ops" value="+ getLicensePlate(): String&#xa;+ getSize(): VehicleSize&#xa;+ clone(newLicensePlate: String): Vehicle" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;" vertex="1" parent="car">
+          <mxGeometry y="50" width="260" height="70" as="geometry"/>
+        </mxCell>
+
+        <!-- ==================== TRUCK ==================== -->
+        <mxCell id="truck" value="Truck" style="swimlane;fontStyle=1;align=center;startSize=26;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="600" y="300" width="260" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="truck_attrs" value="- licensePlate: String" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;" vertex="1" parent="truck">
+          <mxGeometry y="26" width="260" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="truck_ops" value="+ getLicensePlate(): String&#xa;+ getSize(): VehicleSize&#xa;+ clone(newLicensePlate: String): Vehicle" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;" vertex="1" parent="truck">
+          <mxGeometry y="50" width="260" height="70" as="geometry"/>
+        </mxCell>
+
+        <!-- ==================== VEHICLE FACTORY ==================== -->
+        <mxCell id="vehicle_factory" value="VehicleFactory" style="swimlane;fontStyle=1;align=center;startSize=26;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="40" y="460" width="340" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="vehicle_factory_ops" value="+ createVehicle(size: VehicleSize, plate: String): Vehicle&#xa;+ createFromPrototype(proto: Vehicle, plate: String): Vehicle" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;" vertex="1" parent="vehicle_factory">
+          <mxGeometry y="26" width="340" height="44" as="geometry"/>
+        </mxCell>
+
+        <!-- ==================== PARKING SPOT INTERFACE ==================== -->
+        <mxCell id="spot_iface" value="&lt;&lt;interface&gt;&gt;&#xa;ParkingSpot" style="swimlane;fontStyle=1;align=center;startSize=40;fontSize=12;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="1160" y="70" width="280" height="170" as="geometry"/>
+        </mxCell>
+        <mxCell id="spot_iface_attrs" value="" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;" vertex="1" parent="spot_iface">
+          <mxGeometry y="40" width="280" height="10" as="geometry"/>
+        </mxCell>
+        <mxCell id="spot_iface_ops" value="+ isAvailable(): boolean&#xa;+ vacate(): void&#xa;+ occupy(vehicle: Vehicle): void&#xa;+ getSize(): VehicleSize&#xa;+ getSpotNumber(): int&#xa;+ cloneSpot(newSpotNumber: int): ParkingSpot" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;" vertex="1" parent="spot_iface">
+          <mxGeometry y="50" width="280" height="120" as="geometry"/>
+        </mxCell>
+
+        <!-- ==================== ABSTRACT PARKING SPOT ==================== -->
+        <mxCell id="abstract_spot" value="&lt;&lt;abstract&gt;&gt;&#xa;AbstractParkingSpot" style="swimlane;fontStyle=3;align=center;startSize=40;fontSize=12;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="1140" y="280" width="300" height="140" as="geometry"/>
+        </mxCell>
+        <mxCell id="abstract_spot_attrs" value="# spotNumber: int&#xa;# vehicle: Vehicle" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;" vertex="1" parent="abstract_spot">
+          <mxGeometry y="40" width="300" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="abstract_spot_ops" value="+ getSpotNumber(): int&#xa;+ isAvailable(): boolean&#xa;+ occupy(vehicle: Vehicle): void&#xa;+ vacate(): void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;" vertex="1" parent="abstract_spot">
+          <mxGeometry y="80" width="300" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- ==================== COMPACT SPOT ==================== -->
+        <mxCell id="compact_spot" value="CompactSpot" style="swimlane;fontStyle=1;align=center;startSize=26;fontSize=12;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="1000" y="460" width="220" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="compact_spot_ops" value="+ getSize(): VehicleSize&#xa;+ cloneSpot(n: int): ParkingSpot" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;" vertex="1" parent="compact_spot">
+          <mxGeometry y="26" width="220" height="44" as="geometry"/>
+        </mxCell>
+
+        <!-- ==================== REGULAR SPOT ==================== -->
+        <mxCell id="regular_spot" value="RegularSpot" style="swimlane;fontStyle=1;align=center;startSize=26;fontSize=12;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="1240" y="460" width="220" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="regular_spot_ops" value="+ getSize(): VehicleSize&#xa;+ cloneSpot(n: int): ParkingSpot" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;" vertex="1" parent="regular_spot">
+          <mxGeometry y="26" width="220" height="44" as="geometry"/>
+        </mxCell>
+
+        <!-- ==================== OVERSIZED SPOT ==================== -->
+        <mxCell id="oversized_spot" value="OverSizedSpot" style="swimlane;fontStyle=1;align=center;startSize=26;fontSize=12;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="1480" y="460" width="220" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="oversized_spot_ops" value="+ getSize(): VehicleSize&#xa;+ cloneSpot(n: int): ParkingSpot" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;" vertex="1" parent="oversized_spot">
+          <mxGeometry y="26" width="220" height="44" as="geometry"/>
+        </mxCell>
+
+        <!-- ==================== PARKING SPOT FACTORY ==================== -->
+        <mxCell id="spot_factory" value="ParkingSpotFactory" style="swimlane;fontStyle=1;align=center;startSize=26;fontSize=12;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="1500" y="280" width="380" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="spot_factory_ops" value="+ createSpot(size: VehicleSize, num: int): ParkingSpot&#xa;+ createSpots(proto: ParkingSpot, count: int, start: int): List" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;" vertex="1" parent="spot_factory">
+          <mxGeometry y="26" width="380" height="44" as="geometry"/>
+        </mxCell>
+
+        <!-- ==================== FARE STRATEGY INTERFACE ==================== -->
+        <mxCell id="fare_iface" value="&lt;&lt;interface&gt;&gt;&#xa;FareStrategy" style="swimlane;fontStyle=1;align=center;startSize=40;fontSize=12;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="120" y="620" width="360" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="fare_iface_ops" value="+ calculateFare(duration: BigDecimal, size: VehicleSize): BigDecimal" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;" vertex="1" parent="fare_iface">
+          <mxGeometry y="40" width="360" height="50" as="geometry"/>
+        </mxCell>
+
+        <!-- ==================== HOURLY FARE STRATEGY ==================== -->
+        <mxCell id="hourly_fare" value="HourlyFareStrategy" style="swimlane;fontStyle=1;align=center;startSize=26;fontSize=12;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="40" y="760" width="260" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="hourly_fare_attrs" value="- MINUTES_PER_HOUR: BigDecimal&#xa;- BIKE_RATE: BigDecimal&#xa;- CAR_RATE: BigDecimal&#xa;- TRUCK_RATE: BigDecimal" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;" vertex="1" parent="hourly_fare">
+          <mxGeometry y="26" width="260" height="74" as="geometry"/>
+        </mxCell>
+
+        <!-- ==================== FLAT FARE STRATEGY ==================== -->
+        <mxCell id="flat_fare" value="FlatFareStrategy" style="swimlane;fontStyle=1;align=center;startSize=26;fontSize=12;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="340" y="760" width="220" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="flat_fare_attrs" value="- flatRate: BigDecimal" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;" vertex="1" parent="flat_fare">
+          <mxGeometry y="26" width="220" height="44" as="geometry"/>
+        </mxCell>
+
+        <!-- ==================== TICKET ==================== -->
+        <mxCell id="ticket" value="Ticket" style="swimlane;fontStyle=1;align=center;startSize=26;fontSize=12;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="640" y="620" width="340" height="220" as="geometry"/>
+        </mxCell>
+        <mxCell id="ticket_attrs" value="- ticketId: String&#xa;- vehicle: Vehicle&#xa;- parkingSpot: ParkingSpot&#xa;- entryTime: LocalDateTime&#xa;- exitTime: LocalDateTime&#xa;- fareStrategy: FareStrategy" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;" vertex="1" parent="ticket">
+          <mxGeometry y="26" width="340" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="ticket_ops" value="+ calculateDurationMinutes(): BigDecimal&#xa;+ calculateFare(): BigDecimal&#xa;+ markExit(): void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;" vertex="1" parent="ticket">
+          <mxGeometry y="126" width="340" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- ==================== TICKET BUILDER (nested) ==================== -->
+        <mxCell id="ticket_builder" value="Ticket.Builder" style="swimlane;fontStyle=1;align=center;startSize=26;fontSize=12;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="640" y="870" width="340" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="ticket_builder_ops" value="+ vehicle(v: Vehicle): Builder&#xa;+ parkingSpot(s: ParkingSpot): Builder&#xa;+ fareStrategy(f: FareStrategy): Builder&#xa;+ build(): Ticket" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;" vertex="1" parent="ticket_builder">
+          <mxGeometry y="26" width="340" height="74" as="geometry"/>
+        </mxCell>
+
+        <!-- ==================== PARKING MANAGER ==================== -->
+        <mxCell id="parking_mgr" value="ParkingManager" style="swimlane;fontStyle=1;align=center;startSize=26;fontSize=12;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="1160" y="620" width="440" height="220" as="geometry"/>
+        </mxCell>
+        <mxCell id="parking_mgr_attrs" value="- availableSpots: Map&lt;VehicleSize, Deque&lt;ParkingSpot&gt;&gt;&#xa;- vehicleToSpotMap: Map&lt;String, ParkingSpot&gt;&#xa;- vehicleToTicketMap: Map&lt;String, Ticket&gt;&#xa;- fareStrategy: FareStrategy" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;" vertex="1" parent="parking_mgr">
+          <mxGeometry y="26" width="440" height="74" as="geometry"/>
+        </mxCell>
+        <mxCell id="parking_mgr_ops" value="+ addSpots(proto: ParkingSpot, count: int, start: int): void&#xa;+ addSpot(size: VehicleSize, num: int): void&#xa;+ parkVehicle(vehicle: Vehicle): Ticket&#xa;+ unparkVehicle(vehicle: Vehicle): Ticket&#xa;- findAvailableSpot(size: VehicleSize): ParkingSpot&#xa;+ getAvailableCount(size: VehicleSize): int" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;" vertex="1" parent="parking_mgr">
+          <mxGeometry y="100" width="440" height="120" as="geometry"/>
+        </mxCell>
+
+        <!-- ==================== RELATIONSHIPS ==================== -->
+
+        <!-- Bike, Car, Truck implement Vehicle (dashed with triangle) -->
+        <mxCell id="rel_bike_vehicle" style="endArrow=block;endFill=0;dashed=1;strokeWidth=1.5;" edge="1" source="bike" target="vehicle_iface" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel_car_vehicle" style="endArrow=block;endFill=0;dashed=1;strokeWidth=1.5;" edge="1" source="car" target="vehicle_iface" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel_truck_vehicle" style="endArrow=block;endFill=0;dashed=1;strokeWidth=1.5;" edge="1" source="truck" target="vehicle_iface" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Vehicle uses VehicleSize (dependency) -->
+        <mxCell id="rel_vehicle_size" style="endArrow=open;endFill=0;dashed=1;strokeWidth=1;" edge="1" source="vehicle_iface" target="vehicle_size" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- VehicleFactory depends on Vehicle -->
+        <mxCell id="rel_vfactory_vehicle" style="endArrow=open;endFill=0;dashed=1;strokeWidth=1;" edge="1" source="vehicle_factory" target="vehicle_iface" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- AbstractParkingSpot implements ParkingSpot (dashed with triangle) -->
+        <mxCell id="rel_abstract_spot_iface" style="endArrow=block;endFill=0;dashed=1;strokeWidth=1.5;" edge="1" source="abstract_spot" target="spot_iface" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- CompactSpot, RegularSpot, OverSizedSpot extend AbstractParkingSpot (solid with triangle) -->
+        <mxCell id="rel_compact_abstract" style="endArrow=block;endFill=0;strokeWidth=1.5;" edge="1" source="compact_spot" target="abstract_spot" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel_regular_abstract" style="endArrow=block;endFill=0;strokeWidth=1.5;" edge="1" source="regular_spot" target="abstract_spot" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel_oversized_abstract" style="endArrow=block;endFill=0;strokeWidth=1.5;" edge="1" source="oversized_spot" target="abstract_spot" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- ParkingSpotFactory depends on ParkingSpot -->
+        <mxCell id="rel_sfactory_spot" style="endArrow=open;endFill=0;dashed=1;strokeWidth=1;" edge="1" source="spot_factory" target="spot_iface" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- HourlyFareStrategy, FlatFareStrategy implement FareStrategy -->
+        <mxCell id="rel_hourly_fare" style="endArrow=block;endFill=0;dashed=1;strokeWidth=1.5;" edge="1" source="hourly_fare" target="fare_iface" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel_flat_fare" style="endArrow=block;endFill=0;dashed=1;strokeWidth=1.5;" edge="1" source="flat_fare" target="fare_iface" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Ticket has Vehicle (composition) -->
+        <mxCell id="rel_ticket_vehicle" style="endArrow=diamondThin;endFill=1;strokeWidth=1.5;" edge="1" source="ticket" target="vehicle_iface" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Ticket has ParkingSpot (composition) -->
+        <mxCell id="rel_ticket_spot" style="endArrow=diamondThin;endFill=1;strokeWidth=1.5;" edge="1" source="ticket" target="spot_iface" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Ticket has FareStrategy (composition) -->
+        <mxCell id="rel_ticket_fare" style="endArrow=diamondThin;endFill=1;strokeWidth=1.5;" edge="1" source="ticket" target="fare_iface" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Ticket.Builder creates Ticket (dependency) -->
+        <mxCell id="rel_builder_ticket" style="endArrow=open;endFill=0;dashed=1;strokeWidth=1;" edge="1" source="ticket_builder" target="ticket" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- ParkingManager has FareStrategy -->
+        <mxCell id="rel_mgr_fare" style="endArrow=diamondThin;endFill=0;strokeWidth=1.5;" edge="1" source="parking_mgr" target="fare_iface" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- ParkingManager has ParkingSpot (aggregation) -->
+        <mxCell id="rel_mgr_spot" style="endArrow=diamondThin;endFill=0;strokeWidth=1.5;" edge="1" source="parking_mgr" target="spot_iface" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- ParkingManager has Vehicle (dependency) -->
+        <mxCell id="rel_mgr_vehicle" style="endArrow=open;endFill=0;dashed=1;strokeWidth=1;" edge="1" source="parking_mgr" target="vehicle_iface" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- ParkingManager creates Ticket -->
+        <mxCell id="rel_mgr_ticket" style="endArrow=open;endFill=0;dashed=1;strokeWidth=1;" edge="1" source="parking_mgr" target="ticket" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- ParkingManager uses ParkingSpotFactory -->
+        <mxCell id="rel_mgr_sfactory" style="endArrow=open;endFill=0;dashed=1;strokeWidth=1;" edge="1" source="parking_mgr" target="spot_factory" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- AbstractParkingSpot has Vehicle (association) -->
+        <mxCell id="rel_abstract_vehicle" style="endArrow=open;endFill=0;strokeWidth=1;" edge="1" source="abstract_spot" target="vehicle_iface" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
